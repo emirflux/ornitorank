@@ -1,0 +1,6 @@
+- id: ornito-audit
+  name: OrnitoRank AI Search audit
+  description: Audit a local HTML build or a staging URL for noindex, robots.txt and GEO readiness regressions. Pass the target in args.
+  entry: ornito audit --fail-under 75
+  language: python
+  pass_filenames: false

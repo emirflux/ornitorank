@@ -186,6 +186,23 @@ steps:
 
 </details>
 
+### Add the pre-commit Hook
+
+Catch `noindex` and `robots.txt` regressions before you push. Add OrnitoRank to your `.pre-commit-config.yaml` and point `args` at a local HTML build or a staging URL:
+
+```yaml
+repos:
+  - repo: https://github.com/emirflux/ornitorank
+    rev: main  # replace with the first release tag that includes this hook
+    hooks:
+      - id: ornito-audit
+        args: [out/index.html]              # or a staging URL such as https://staging.example.com
+        # args: [out/index.html, --fail-under, "85"]  # raise the gate (default 75)
+        stages: [pre-push]
+```
+
+The hook runs `ornito audit --fail-under 75` on the target from `args` and fails if the score is below the gate. It does not receive the staged file names, so build your site before the hook runs. `robots.txt` is only checked when the target is a URL; a local HTML file is checked for page-level signals such as a `noindex` meta tag. With `stages: [pre-push]`, install the push hook once with `pre-commit install --hook-type pre-push`.
+
 ### Built an App with Cursor / Claude Code? Fix AI Search in 1 Prompt
 
 If you vibe-coded your app and want ChatGPT, Perplexity, and Claude to recommend it cleanly, install `ornitorank` and drop this 1 prompt into Cursor, Claude Code, or Antigravity:
@@ -350,6 +367,7 @@ ornitorank/
 │   └── mcp_server.py           # 9-tool stdio MCP server (`ornito-mcp`)
 ├── tests/                      # Automated unit, SSRF & integration tests (pytest)
 ├── action.yml                  # Reusable GitHub Action CI gate
+├── .pre-commit-hooks.yaml      # pre-commit hook (`ornito-audit`)
 ├── server.json                 # Official MCP Registry manifest
 ├── pyproject.toml              # Package metadata & entrypoints
 ├── CHANGELOG.md
