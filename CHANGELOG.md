@@ -2,6 +2,11 @@
 
 All notable changes to `ornitorank` are documented in this file.
 
+## [Unreleased]
+
+### Added
+- **pre-commit Hook (`.pre-commit-hooks.yaml`):** Added the `ornito-audit` hook, which runs `ornito audit --fail-under 75` on a local HTML build or staging URL given in `args`, so repos can block `noindex` and `robots.txt` regressions before pushing.
+
 ## [0.2.2] - 2026-12-18
 
 ### Added & Fixed
